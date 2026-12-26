@@ -14,6 +14,9 @@ class Todo(db.Model):
     desc = db.Column(db.String(500), nullable=False)
     date_created = db.Column(db.DateTime, default=datetime.now())
 
+with app.app_context():
+    db.create_all()
+
     def __repr__(self):
         return f"{self.sno}-{self.title}"
     
